@@ -1,0 +1,382 @@
+INFO:     Will watch for changes in these directories: ['/Users/gobus/Desktop/main/projects/civilagent/backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [31874] using StatReload
+INFO:     Started server process [31934]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49293 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49393 - "OPTIONS /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49393 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49448 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49601 - "POST /projects/2/upload-ifc HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 326, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/api/projects.py", line 41, in upload_ifc
+    parse_ifc(file_path, db_project, db)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/services/ifc_parser.py", line 25, in parse_ifc
+    model = ifcopenshell.open(file_path)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/ifcopenshell/__init__.py", line 208, in open
+    return file(f)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/ifcopenshell/file.py", line 617, in __init__
+    raise exc(msg)
+ifcopenshell.SchemaError: Unsupported schema: IFC2X_FINAL
+INFO:     127.0.0.1:49648 - "POST /projects/2/upload-ifc HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 326, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/api/projects.py", line 41, in upload_ifc
+    parse_ifc(file_path, db_project, db)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/services/ifc_parser.py", line 25, in parse_ifc
+    model = ifcopenshell.open(file_path)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/ifcopenshell/__init__.py", line 208, in open
+    return file(f)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/ifcopenshell/file.py", line 617, in __init__
+    raise exc(msg)
+ifcopenshell.SchemaError: Unsupported schema: IFC2X_FINAL
+WARNING:  StatReload detected changes in 'api/projects.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [31934]
+INFO:     Started server process [32599]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:49829 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49830 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49876 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49980 - "POST /projects/2/upload-ifc HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:50363 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50363 - "POST /projects/3/upload-ifc HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:51078 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51089 - "GET /projects/3/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51090 - "GET /projects/3/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51095 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51096 - "POST /projects/4/upload-ifc HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:51100 - "POST /projects/4/upload-ifc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51100 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51102 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51124 - "OPTIONS /projects/4/rooms/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51124 - "PUT /projects/4/rooms/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51124 - "PUT /projects/4/rooms/1 HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'calculations/code_tables.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [32599]
+INFO:     Started server process [33571]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51188 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "OPTIONS /projects/4/rooms/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "PUT /projects/4/rooms/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "OPTIONS /projects/4/rooms/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "PUT /projects/4/rooms/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "OPTIONS /projects/4/rooms/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "PUT /projects/4/rooms/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "OPTIONS /projects/4/rooms/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "PUT /projects/4/rooms/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "OPTIONS /projects/4/rooms/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "PUT /projects/4/rooms/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51201 - "OPTIONS /projects/4/rooms/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51201 - "PUT /projects/4/rooms/7 HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'services/pdf_report.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33571]
+INFO:     Started server process [34581]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'services/export_generator.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [34581]
+INFO:     Started server process [34613]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51399 - "POST /projects/2/export/pdf HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 326, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/api/export.py", line 27, in export_pdf
+    file_path = generate_pdf(db_project, db)
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/services/export_generator.py", line 63, in generate_pdf
+    build_calculation_report(project, db, file_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gobus/Desktop/main/projects/civilagent/backend/services/pdf_report.py", line 170, in build_calculation_report
+    ["Total height:", f"{building_height:.2f}m above ground level"],
+                        ^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+WARNING:  StatReload detected changes in 'services/pdf_report.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [34613]
+INFO:     Started server process [35086]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51408 - "POST /projects/2/export/pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51424 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51429 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51430 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'services/ifc_parser.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35086]
+INFO:     Started server process [35505]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51466 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51471 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51472 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51476 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51633 - "GET /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51634 - "OPTIONS /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51634 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51637 - "POST /projects/5/upload-ifc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51637 - "GET /projects/5/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51639 - "GET /projects/5/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51657 - "GET /projects/5/floors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51658 - "GET /projects/5/floors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "OPTIONS /projects/5/floor-buildup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "POST /projects/5/floor-buildup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "POST /projects/5/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /projects/5/load-schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51736 - "GET /projects/5/load-schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51756 - "POST /projects/5/export/excel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51763 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51765 - "OPTIONS /projects/4/rooms/43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51765 - "PUT /projects/4/rooms/43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51772 - "GET /projects/3/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51773 - "GET /projects/3/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51774 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51775 - "GET /projects/4/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51777 - "POST /projects/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51781 - "POST /projects/6/upload-ifc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51781 - "GET /projects/6/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51783 - "GET /projects/6/rooms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "OPTIONS /projects/6/rooms/166 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "PUT /projects/6/rooms/166 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "OPTIONS /projects/6/rooms/167 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "PUT /projects/6/rooms/167 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "OPTIONS /projects/6/rooms/168 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "PUT /projects/6/rooms/168 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "OPTIONS /projects/6/rooms/171 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "PUT /projects/6/rooms/171 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51794 - "GET /projects/6/floors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51795 - "GET /projects/6/floors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51799 - "OPTIONS /projects/6/floor-buildup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51799 - "POST /projects/6/floor-buildup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51799 - "POST /projects/6/calculate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51799 - "GET /projects/6/load-schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51801 - "GET /projects/6/load-schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51803 - "POST /projects/6/export/excel HTTP/1.1" 200 OK
